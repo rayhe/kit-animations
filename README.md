@@ -30,7 +30,12 @@ already present by 2026-11-07. See [HISTORY.md](HISTORY.md).
 
 ## Daily updates
 
-A daily job adds one new animation (a new behavior/mood variant in the same
-style, generated from the avatar still), updates the space, appends a dated
-entry to HISTORY.md, and commits/pushes here. If generation is unavailable
-on a given day, the job records that in HISTORY.md instead of faking a clip.
+A daily job mainly adds animations that are discovered net new: it sweeps
+the workspace and repos for Kit animation clips created elsewhere since the
+last run and adds those with dated history entries. It also creates one
+fresh new animation variant itself each day (a new behavior/mood in the same
+style, generated from the avatar still) when a generation path is available.
+Either way it updates the space, appends a dated entry to HISTORY.md, and
+commits/pushes here. If generation is unavailable on a given day, the job
+still adds any discovered clips and records the blocker in HISTORY.md
+instead of faking a clip.

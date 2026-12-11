@@ -13,6 +13,12 @@ what the original space recorded; undated clips stay undated.
 - History section added to the space; tile entries gained a date field.
 - Daily update job set up to add one new animation per day, update the
   space, append here, and commit/push.
+- Clarified by Ray the same day: the daily job mainly adds animations
+  discovered net new (clips/variants found or created elsewhere since the
+  last run) with dated entries, and also creates one fresh new animation
+  variant itself each day if a generation path is available. If generation
+  is blocked, it does the discovery sweep and reports the blocker; it
+  never fakes a clip.
 
 ## By 2026-11-07
 
