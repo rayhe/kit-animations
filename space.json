@@ -1,0 +1,13 @@
+{
+  "entry": "index.html",
+  "managedCronJobs": [],
+  "name": "Kit's Animations",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "kit-s-animations",
+  "targets": [
+    "mobile",
+    "desktop",
+    "charm"
+  ]
+}

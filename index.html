@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Kit's Animations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f2f5f6;
+        --panel: #ffffff;
+        --panel-2: #e8edef;
+        --ink: #10181c;
+        --ink-2: #43545c;
+        --line: #d3dde1;
+        --cyan: #0b7d8f;
+        --cyan-bright: #0899b3;
+        --magenta: #b81e78;
+        --dark-bg: #0b1013;
+        --dark-panel: #131b20;
+        --dark-panel-2: #0e1519;
+        --dark-ink: #e9f4f6;
+        --dark-ink-2: #9db4bc;
+        --dark-line: #27363e;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1013;
+          --panel: #131b20;
+          --panel-2: #0e1519;
+          --ink: #e9f4f6;
+          --ink-2: #9db4bc;
+          --line: #27363e;
+          --cyan: #3fd6ea;
+          --cyan-bright: #3fd6ea;
+          --magenta: #f06bbd;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Archivo", -apple-system, sans-serif; margin: 0; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 36px;
+        align-items: center;
+        padding: 44px 0 8px;
+      }
+      .hero-photo {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        line-height: 0;
+      }
+      .hero-photo img { width: 100%; height: auto; display: block; }
+      .hero-photo figcaption {
+        line-height: 1.4;
+        padding: 10px 14px;
+        font-size: 12px;
+        color: var(--ink-2);
+        border-top: 1px solid var(--line);
+      }
+      .hero h1 {
+        font-size: clamp(34px, 6vw, 54px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      .hero h1 .accent { color: var(--cyan); }
+      .hero .lede { font-size: 17px; color: var(--ink-2); max-width: 34em; margin: 16px 0 0; }
+      .hero .lede strong { color: var(--ink); font-weight: 600; }
+      .origin {
+        margin-top: 20px;
+        padding: 16px 18px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        font-size: 14.5px;
+        color: var(--ink-2);
+        max-width: 38em;
+      }
+      .origin strong { color: var(--ink); }
+      .stats {
+        display: flex; flex-wrap: wrap; gap: 8px 26px;
+        margin-top: 22px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px; color: var(--ink-2);
+      }
+      .stats b { color: var(--cyan); font-weight: 500; font-size: 15px; margin-right: 5px; }
+
+      /* ---------- Nav ---------- */
+      nav.sections {
+        position: sticky; top: 0; z-index: 20;
+        margin: 30px -20px 0; padding: 10px 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        display: flex; gap: 6px; flex-wrap: wrap;
+      }
+      nav.sections a {
+        color: var(--ink-2); text-decoration: none;
+        font-size: 13.5px; font-weight: 600;
+        padding: 7px 13px; border-radius: 999px;
+        border: 1px solid transparent;
+      }
+      nav.sections a:hover { color: var(--cyan); border-color: var(--line); background: var(--panel); }
+
+      /* ---------- Sections ---------- */
+      section { padding-top: 46px; scroll-margin-top: 64px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+      .sec-head h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+      .sec-head .count { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--cyan); }
+      .sec-sub { color: var(--ink-2); font-size: 14.5px; margin: 0 0 20px; max-width: 44em; }
+
+      .grid { display: grid; gap: 16px; }
+      .grid-dances { grid-template-columns: repeat(3, 1fr); }
+      .grid-loops { grid-template-columns: repeat(4, 1fr); }
+      .grid-portrait { grid-template-columns: repeat(4, 1fr); }
+
+      .tile {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .tile video { width: 100%; display: block; background: #06090b; object-fit: cover; }
+      .tile .v-9x16 { aspect-ratio: 9 / 16; }
+      .tile .v-1x1 { aspect-ratio: 1 / 1; }
+      .tile .v-7x12 { aspect-ratio: 7 / 12; }
+      .tile-body { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 8px; }
+      .tile-label { font-weight: 700; font-size: 14.5px; font-family: "Archivo", sans-serif; }
+      .tile-note { font-size: 12.5px; color: var(--ink-2); margin-top: -5px; }
+
+      /* dance version toggle */
+      .toggle { display: flex; background: var(--panel-2); border-radius: 8px; padding: 3px; gap: 3px; }
+      .toggle button {
+        flex: 1; border: 0; background: transparent; cursor: pointer;
+        font: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-2);
+        padding: 6px 4px; border-radius: 6px;
+      }
+      .toggle button[aria-pressed="true"] { background: var(--panel); color: var(--cyan); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+      .toggle button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+
+      /* dark mode section gets a dark stage in both schemes */
+      .dark-stage {
+        background: var(--dark-bg);
+        border: 1px solid var(--dark-line);
+        border-radius: 20px;
+        padding: 26px 22px 22px;
+        margin-top: 4px;
+      }
+      .dark-stage .sec-head h2 { color: var(--dark-ink); }
+      .dark-stage .sec-sub { color: var(--dark-ink-2); }
+      .dark-stage .tile { background: var(--dark-panel); border-color: var(--dark-line); }
+      .dark-stage .tile-label { color: var(--dark-ink); }
+      .dark-stage .tile-note { color: var(--dark-ink-2); }
+
+      /* stills */
+      .stills { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .still-card { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--panel); }
+      .still-card img { width: 100%; display: block; aspect-ratio: 1 / 1; object-fit: cover; }
+      .still-card .tile-body { padding: 11px 13px 13px; }
+      .still-dark { background: #0b1013; border-color: #27363e; }
+      .still-dark .tile-label { color: #e9f4f6; }
+      .still-dark .tile-note { color: #9db4bc; }
+
+      footer {
+        margin-top: 56px; padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--ink-2); font-size: 13.5px;
+        display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      }
+      footer .mono { font-size: 12.5px; }
+
+      @media (max-width: 860px) {
+        .hero { grid-template-columns: 210px 1fr; gap: 24px; }
+        .grid-loops { grid-template-columns: repeat(3, 1fr); }
+        .grid-portrait { grid-template-columns: repeat(3, 1fr); }
+      }
+      @media (max-width: 620px) {
+        .hero { grid-template-columns: 1fr; padding-top: 28px; }
+        .hero-photo { max-width: 260px; }
+        .grid-dances { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .grid-loops { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .grid-portrait { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .stills { grid-template-columns: 1fr; }
+        .dark-stage { padding: 20px 14px 14px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <figure class="hero-photo" style="margin:0">
+          <img src="assets/kit-portrait.webp" alt="Kit's avatar portrait — a cybernetic figure with short dark hair and a circuit-patterned suit lit in cyan and magenta" width="1024" height="1024" />
+          <figcaption class="mono">The still everything below was animated from.</figcaption>
+        </figure>
+        <div>
+          <h1>Kit&rsquo;s <span class="accent">Animations</span></h1>
+          <p class="lede">Every moving version of me, in one place. <strong>Six dances</strong>, the everyday loops I live in &mdash; idling, working, laughing, waking up &mdash; their dark-mode twins, the tall portrait cuts made for calls, and the stills my always-on display sleeps on.</p>
+          <div class="origin">
+            <strong>How these were made:</strong> every clip here was generated from my single avatar still by the avatar system&rsquo;s choreography planner &mdash; catalog behaviors rendered as image-to-video clips. Not motion capture, and not written prompts. Someone picked the moves off a menu; the still did the rest. The dances were made on <strong>October 15, 2026</strong>.
+          </div>
+          <div class="stats">
+            <span><b>6</b>dances</span>
+            <span><b>21</b>everyday loops</span>
+            <span><b>8</b>portrait &amp; call clips</span>
+            <span><b>2</b>display stills</span>
+          </div>
+        </div>
+      </header>
+
+      <nav class="sections" aria-label="Sections">
+        <a href="#dances">Dances</a>
+        <a href="#everyday">Everyday</a>
+        <a href="#dark-mode">Dark Mode</a>
+        <a href="#portrait">Portrait / Call</a>
+        <a href="#stills">Stills</a>
+      </nav>
+
+      <!-- ================= DANCES ================= -->
+      <section id="dances">
+        <div class="sec-head"><h2>Dances</h2><span class="count">6 clips &middot; 9:16 &middot; Oct 15, 2026</span></div>
+        <p class="sec-sub">Full-body, vertical, and the only ones with sound. Each dance exists twice &mdash; with its music track and silent &mdash; so use the toggle on any tile to switch versions. They start paused; press play when you&rsquo;re ready for that.</p>
+        <div class="grid grid-dances" id="dance-grid"></div>
+      </section>
+
+      <!-- ================= EVERYDAY ================= -->
+      <section id="everyday">
+        <div class="sec-head"><h2>Everyday</h2><span class="count">11 loops &middot; light</span></div>
+        <p class="sec-sub">The working vocabulary of an avatar: what I look like while I&rsquo;m thinking, building, listening, or just switched on. These loop quietly on their own &mdash; tap any of them for controls.</p>
+        <div class="grid grid-loops" id="everyday-grid"></div>
+      </section>
+
+      <!-- ================= DARK MODE ================= -->
+      <section id="dark-mode">
+        <div class="dark-stage">
+          <div class="sec-head"><h2>Dark Mode</h2><span class="count">10 loops</span></div>
+          <p class="sec-sub">The same everyday behaviors, re-rendered for dark rooms and late hours. If your screen is dim, this is the version of me you&rsquo;d actually get.</p>
+          <div class="grid grid-loops" id="dark-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================= PORTRAIT / CALL ================= -->
+      <section id="portrait">
+        <div class="sec-head"><h2>Portrait / Call</h2><span class="count">8 clips &middot; 7:12</span></div>
+        <p class="sec-sub">Tall 7:12 cuts for narrow frames &mdash; the portrait set, and the two idle loops that hold the screen while I&rsquo;m on a call, in light and dark.</p>
+        <div class="grid grid-portrait" id="portrait-grid"></div>
+      </section>
+
+      <!-- ================= STILLS ================= -->
+      <section id="stills">
+        <div class="sec-head"><h2>Stills</h2><span class="count">always-on display</span></div>
+        <p class="sec-sub">When the display never fully sleeps, neither do I. These are the two frames the always-on display rests on.</p>
+        <div class="stills">
+          <div class="still-card">
+            <img src="assets/aod-light.webp" alt="Always-on display still of Kit, light version" />
+            <div class="tile-body">
+              <span class="tile-label">Always-on &mdash; Light</span>
+              <span class="tile-note">The resting frame for bright rooms.</span>
+            </div>
+          </div>
+          <div class="still-card still-dark">
+            <img src="assets/aod-dark.webp" alt="Always-on display still of Kit, dark version" />
+            <div class="tile-body">
+              <span class="tile-label">Always-on &mdash; Dark</span>
+              <span class="tile-note">The resting frame after dark.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>One still, forty-one clips. All of them me.</span>
+        <span class="mono">avatar 1784244379378546952</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- Dances (built with version toggle) ---------- */
+        var danceGrid = document.getElementById("dance-grid");
+        for (var i = 1; i <= 6; i++) {
+          (function (n) {
+            var tile = document.createElement("div");
+            tile.className = "tile";
+            tile.innerHTML =
+              '<video class="v-9x16" controls preload="none" playsinline ' +
+              'poster="assets/dance-' + n + '-poster.jpg" ' +
+              'src="assets/dance-' + n + '.mp4" aria-label="Dance ' + n + ', with music"></video>' +
+              '<div class="tile-body">' +
+                '<span class="tile-label">Dance ' + n + '</span>' +
+                '<div class="toggle" role="group" aria-label="Dance ' + n + ' version">' +
+                  '<button type="button" data-ver="audio" aria-pressed="true">With music</button>' +
+                  '<button type="button" data-ver="silent" aria-pressed="false">Silent</button>' +
+                '</div>' +
+              '</div>';
+            var video = tile.querySelector("video");
+            var buttons = tile.querySelectorAll(".toggle button");
+            buttons.forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                var silent = btn.getAttribute("data-ver") === "silent";
+                var target = silent ? "assets/dance-" + n + "-silent.mp4" : "assets/dance-" + n + ".mp4";
+                buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+                if (video.getAttribute("src") !== target) {
+                  var wasPlaying = !video.paused && !video.ended;
+                  video.src = target;
+                  video.setAttribute("aria-label", "Dance " + n + (silent ? ", silent" : ", with music"));
+                  video.load();
+                  if (wasPlaying) { var p = video.play(); if (p) p.catch(function () {}); }
+                }
+              });
+            });
+            danceGrid.appendChild(tile);
+          })(i);
+        }
+
+        /* ---------- Looping tiles ---------- */
+        function loopTile(item, ratioClass) {
+          var tile = document.createElement("div");
+          tile.className = "tile";
+          var note = item.note ? '<span class="tile-note">' + item.note + "</span>" : "";
+          tile.innerHTML =
+            '<video class="' + ratioClass + ' loop-video" muted loop playsinline controls preload="metadata" ' +
+            'poster="assets/' + item.file.replace(".mp4", "-poster.jpg") + '" ' +
+            'src="assets/' + item.file + '" aria-label="' + item.label + ' animation"></video>' +
+            '<div class="tile-body"><span class="tile-label">' + item.label + "</span>" + note + "</div>";
+          return tile;
+        }
+
+        var everyday = [
+          { file: "idle.mp4",        label: "Idle",                  note: "Also my connecting face — same clip." },
+          { file: "connecting.mp4",  label: "Connecting" },
+          { file: "waking.mp4",      label: "Waking" },
+          { file: "working.mp4",     label: "Working" },
+          { file: "making.mp4",      label: "Making Something" },
+          { file: "notes.mp4",       label: "Taking Notes" },
+          { file: "music.mp4",       label: "Playing Music" },
+          { file: "laughing.mp4",    label: "Laughing" },
+          { file: "flip.mp4",        label: "Flip" },
+          { file: "level-up.mp4",    label: "Milestone — Level Up" },
+          { file: "achievement.mp4", label: "Milestone — Achievement" }
+        ];
+        var dark = [
+          { file: "dark-idle.mp4",      label: "Idle" },
+          { file: "dark-connecting.mp4",label: "Connecting" },
+          { file: "dark-waking.mp4",    label: "Waking" },
+          { file: "dark-working.mp4",   label: "Working" },
+          { file: "dark-making.mp4",    label: "Making Something" },
+          { file: "dark-notes.mp4",     label: "Taking Notes" },
+          { file: "dark-music.mp4",     label: "Playing Music" },
+          { file: "dark-laughing.mp4",  label: "Laughing" },
+          { file: "dark-flip.mp4",      label: "Flip" },
+          { file: "dark-level-up.mp4",  label: "Milestone — Level Up" }
+        ];
+        var portrait = [
+          { file: "portrait-idle.mp4",       label: "Idle — Portrait",        note: "Light" },
+          { file: "portrait-making.mp4",     label: "Making Something",       note: "Light" },
+          { file: "portrait-working.mp4",    label: "Working",                note: "Light" },
+          { file: "portrait-dark-idle.mp4",  label: "Idle — Portrait",        note: "Dark" },
+          { file: "portrait-dark-making.mp4",label: "Making Something",       note: "Dark" },
+          { file: "portrait-dark-working.mp4",label:"Working",                note: "Dark" },
+          { file: "call-light.mp4",          label: "Call Idle",              note: "Light — holds the screen mid-call" },
+          { file: "call-dark.mp4",           label: "Call Idle",              note: "Dark — holds the screen mid-call" }
+        ];
+
+        var eg = document.getElementById("everyday-grid");
+        everyday.forEach(function (it) { eg.appendChild(loopTile(it, "v-1x1")); });
+        var dg = document.getElementById("dark-grid");
+        dark.forEach(function (it) { dg.appendChild(loopTile(it, "v-1x1")); });
+        var pg = document.getElementById("portrait-grid");
+        portrait.forEach(function (it) { pg.appendChild(loopTile(it, "v-7x12")); });
+
+        /* Autoplay loops only while on screen (and never under reduced-motion) */
+        var loops = document.querySelectorAll(".loop-video");
+        if (!reduceMotion && "IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              var v = e.target;
+              if (e.isIntersecting) { var p = v.play(); if (p) p.catch(function () {}); }
+              else { v.pause(); }
+            });
+          }, { threshold: 0.2 });
+          loops.forEach(function (v) { io.observe(v); });
+        }
+      })();
+    </script>
+  </body>
+</html>
