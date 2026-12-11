@@ -4,6 +4,22 @@ Dated record of additions to Kit's Animations. New animations are entered
 here, with their date, at addition time. Dates before 2026-12-10 are only
 what the original space recorded; undated clips stay undated.
 
+## 2026-12-11
+
+- Discovery sweep: no net-new Kit animation clips created or landed since
+  the last run (2026-12-10 evening setup); nothing discovered was added.
+  (The Dec 10 afternoon avatar-variant clips under `~/workspace/avatars/`
+  predate the setup run and were not part of the catalog it mirrored.)
+- Created: **Waving Hello** (`assets/waving-hello.mp4`, 720x720, 10s,
+  silent, with poster), a fresh variant generated image-to-video from
+  `assets/kit-portrait.webp` - cyborg Kit smiling and waving hello. Added
+  as a dated tile (2026-12-11) at the end of the Everyday grid.
+- Space History section gained 2026-12-10 and 2026-12-11 entries; counts
+  updated. Catalog now 36 tiles / 42 MP4 clips plus 2 stills.
+- Synced the current space files into this repo; this also brings in the
+  Dec 10 space build (History section, tile date fields, Charm variant)
+  that the initial mirror predated.
+
 ## 2026-12-10
 
 - Repo created at Ray's request ("make the space in GitHub as well so we

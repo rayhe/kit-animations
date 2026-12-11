@@ -2,6 +2,41 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script id="hatch-space-target">
+      (() => {
+        const params = new URLSearchParams(location.hash.slice(1));
+        const root = document.documentElement;
+        const target = params.get("hatch_target");
+        if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+        const widget = params.get("hatch_view") === "widget";
+        root.dataset.hatchView = widget ? "widget" : "app";
+        if (widget) {
+          root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+          root.dataset.hatchInstance = params.get("hatch_instance") || "";
+          const sizes = ["small", "medium", "large", "watch", "watch_round"];
+          root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+          const style = document.createElement("style");
+          style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+          document.head.prepend(style);
+        }
+      })();
+    </script>
+    <script>
+      /* Early Charm check: flag the fixed 480x480 layout before first paint when
+         the opener is the Charm (host target) or a small, near-square touch viewport. */
+      (function () {
+        function detect() {
+          var root = document.documentElement;
+          if (root.dataset.hatchTarget === "charm") return true;
+          var w = window.innerWidth, h = window.innerHeight;
+          if (!w || !h) return false;
+          var touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+          var mn = Math.min(w, h), mx = Math.max(w, h), ratio = h / w;
+          return touch && mn >= 180 && mx <= 680 && ratio >= 0.68 && ratio <= 1.2;
+        }
+        if (detect()) document.documentElement.dataset.charm = "1";
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
@@ -149,6 +184,46 @@
       .tile-body { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 8px; }
       .tile-label { font-weight: 700; font-size: 14.5px; font-family: "Archivo", sans-serif; }
       .tile-note { font-size: 12.5px; color: var(--ink-2); margin-top: -5px; }
+      .tile-date { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--cyan); margin-top: -4px; }
+
+      /* history */
+      .history-list { list-style: none; margin: 0; padding: 0; max-width: 46em; }
+      .history-list li { display: grid; grid-template-columns: 128px 1fr; gap: 4px 20px; padding: 16px 0; border-top: 1px solid var(--line); }
+      .history-list li:first-child { border-top: 0; padding-top: 2px; }
+      .history-date { font-size: 13.5px; color: var(--cyan); padding-top: 3px; white-space: nowrap; }
+      .history-title { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 16px; margin: 0; }
+      .history-note { color: var(--ink-2); font-size: 14px; margin: 3px 0 0; }
+      .history-link { font-size: 14.5px; color: var(--ink-2); margin-top: 10px; }
+      .history-link a { color: var(--cyan); }
+      @media (max-width: 620px) {
+        .history-list li { grid-template-columns: 1fr; }
+      }
+
+      /* ---------- Charm variant (fixed 480x480, no scroll) ---------- */
+      #charm { display: none; }
+      html[data-charm="1"] { color-scheme: dark only; overflow: hidden; }
+      html[data-charm="1"] body { background: #000; overflow: hidden; }
+      html[data-charm="1"] .wrap { display: none; }
+      html[data-charm="1"] #charm { display: block; }
+      .charm-frame {
+        position: fixed; left: 50%; top: 50%;
+        width: 480px; height: 480px;
+        transform: translate(-50%, -50%);
+        background: #000; color: #e9f4f6;
+        overflow: hidden; text-align: center;
+        touch-action: manipulation; user-select: none; -webkit-user-select: none;
+        cursor: pointer;
+      }
+      .charm-frame video {
+        width: 272px; height: 272px; object-fit: cover;
+        display: block; margin: 68px auto 0; border-radius: 28px; background: #06090b;
+      }
+      .charm-title { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 24px; margin-top: 14px; letter-spacing: -0.01em; }
+      .charm-clip { font-family: "IBM Plex Mono", monospace; font-size: 15px; color: #3fd6ea; margin-top: 3px; }
+      .charm-dots { display: flex; gap: 8px; justify-content: center; margin-top: 11px; }
+      .charm-dot { width: 9px; height: 9px; border-radius: 50%; background: #27363e; }
+      .charm-dot.on { background: #3fd6ea; }
+      .charm-hint { font-size: 13px; color: #9db4bc; margin-top: 7px; }
 
       /* dance version toggle */
       .toggle { display: flex; background: var(--panel-2); border-radius: 8px; padding: 3px; gap: 3px; }
@@ -208,6 +283,17 @@
     </style>
   </head>
   <body>
+    <!-- ================= CHARM (fixed 480x480 variant) ================= -->
+    <section id="charm" aria-label="Kit's Animations">
+      <div class="charm-frame" id="charm-frame">
+        <video id="charm-video" muted loop playsinline preload="metadata" poster="assets/dark-idle-poster.jpg" src="assets/dark-idle.mp4" aria-label="Kit animation"></video>
+        <div class="charm-title">Kit&rsquo;s Animations</div>
+        <div class="charm-clip" id="charm-clip-label">Idle</div>
+        <div class="charm-dots" id="charm-dots" aria-hidden="true"></div>
+        <div class="charm-hint">Tap to switch</div>
+      </div>
+    </section>
+
     <div class="wrap">
 
       <!-- ================= HERO ================= -->
@@ -224,7 +310,7 @@
           </div>
           <div class="stats">
             <span><b>6</b>dances</span>
-            <span><b>21</b>everyday loops</span>
+            <span><b>22</b>everyday loops</span>
             <span><b>8</b>portrait &amp; call clips</span>
             <span><b>2</b>display stills</span>
           </div>
@@ -237,6 +323,7 @@
         <a href="#dark-mode">Dark Mode</a>
         <a href="#portrait">Portrait / Call</a>
         <a href="#stills">Stills</a>
+        <a href="#history">History</a>
       </nav>
 
       <!-- ================= DANCES ================= -->
@@ -248,7 +335,7 @@
 
       <!-- ================= EVERYDAY ================= -->
       <section id="everyday">
-        <div class="sec-head"><h2>Everyday</h2><span class="count">11 loops &middot; light</span></div>
+        <div class="sec-head"><h2>Everyday</h2><span class="count">12 loops &middot; light</span></div>
         <p class="sec-sub">The working vocabulary of an avatar: what I look like while I&rsquo;m thinking, building, listening, or just switched on. These loop quietly on their own &mdash; tap any of them for controls.</p>
         <div class="grid grid-loops" id="everyday-grid"></div>
       </section>
@@ -291,8 +378,45 @@
         </div>
       </section>
 
+      <!-- ================= HISTORY ================= -->
+      <section id="history">
+        <div class="sec-head"><h2>History</h2><span class="count">4 milestones</span></div>
+        <p class="sec-sub">What got made, and when &mdash; only what&rsquo;s actually dated. From here on, new animations are dated as they&rsquo;re added, and every change is a commit in the project repo.</p>
+        <ol class="history-list">
+          <li>
+            <span class="history-date mono">2026-10-15</span>
+            <div>
+              <p class="history-title">6 dances made</p>
+              <p class="history-note">Each dance in two versions &mdash; with its music track, and silent.</p>
+            </div>
+          </li>
+          <li>
+            <span class="history-date mono">by 2026-11-07</span>
+            <div>
+              <p class="history-title">Full set present &mdash; 41 clips</p>
+              <p class="history-note">6 dances, 11 Everyday light loops, 10 Dark Mode loops, 8 Portrait/Call clips, plus 2 always-on-display stills. The non-dance clips are undated in the source.</p>
+            </div>
+          </li>
+          <li>
+            <span class="history-date mono">2026-12-10</span>
+            <div>
+              <p class="history-title">Repo created; daily updates begin</p>
+              <p class="history-note">The space was mirrored to github.com/rayhe/kit-animations for a real dated history, the History section and tile date fields were added, and a daily job was set up to add discovered net-new clips plus one fresh variant.</p>
+            </div>
+          </li>
+          <li>
+            <span class="history-date mono">2026-12-11</span>
+            <div>
+              <p class="history-title">Waving Hello added</p>
+              <p class="history-note">Newly created today (image-to-video from the avatar still); the discovery sweep found no net-new clips since the last run, so nothing discovered was added today. Catalog now 36 tiles / 42 MP4 clips plus 2 stills.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="history-link">Full commit history: <a href="https://github.com/rayhe/kit-animations">github.com/rayhe/kit-animations</a></p>
+      </section>
+
       <footer>
-        <span>One still, forty-one clips. All of them me.</span>
+        <span>One still, forty-two clips. All of them me.</span>
         <span class="mono">avatar 1784244379378546952</span>
       </footer>
     </div>
@@ -302,89 +426,99 @@
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         /* ---------- Dances (built with version toggle) ---------- */
+        var dances = [
+          { n: 1, date: "2026-10-15" },
+          { n: 2, date: "2026-10-15" },
+          { n: 3, date: "2026-10-15" },
+          { n: 4, date: "2026-10-15" },
+          { n: 5, date: "2026-10-15" },
+          { n: 6, date: "2026-10-15" }
+        ];
         var danceGrid = document.getElementById("dance-grid");
-        for (var i = 1; i <= 6; i++) {
-          (function (n) {
-            var tile = document.createElement("div");
-            tile.className = "tile";
-            tile.innerHTML =
-              '<video class="v-9x16" controls preload="none" playsinline ' +
-              'poster="assets/dance-' + n + '-poster.jpg" ' +
-              'src="assets/dance-' + n + '.mp4" aria-label="Dance ' + n + ', with music"></video>' +
-              '<div class="tile-body">' +
-                '<span class="tile-label">Dance ' + n + '</span>' +
-                '<div class="toggle" role="group" aria-label="Dance ' + n + ' version">' +
-                  '<button type="button" data-ver="audio" aria-pressed="true">With music</button>' +
-                  '<button type="button" data-ver="silent" aria-pressed="false">Silent</button>' +
-                '</div>' +
-              '</div>';
-            var video = tile.querySelector("video");
-            var buttons = tile.querySelectorAll(".toggle button");
-            buttons.forEach(function (btn) {
-              btn.addEventListener("click", function () {
-                var silent = btn.getAttribute("data-ver") === "silent";
-                var target = silent ? "assets/dance-" + n + "-silent.mp4" : "assets/dance-" + n + ".mp4";
-                buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-                if (video.getAttribute("src") !== target) {
-                  var wasPlaying = !video.paused && !video.ended;
-                  video.src = target;
-                  video.setAttribute("aria-label", "Dance " + n + (silent ? ", silent" : ", with music"));
-                  video.load();
-                  if (wasPlaying) { var p = video.play(); if (p) p.catch(function () {}); }
-                }
-              });
+        dances.forEach(function (d) {
+          var n = d.n;
+          var tile = document.createElement("div");
+          tile.className = "tile";
+          tile.innerHTML =
+            '<video class="v-9x16" controls preload="none" playsinline ' +
+            'poster="assets/dance-' + n + '-poster.jpg" ' +
+            'src="assets/dance-' + n + '.mp4" aria-label="Dance ' + n + ', with music"></video>' +
+            '<div class="tile-body">' +
+              '<span class="tile-label">Dance ' + n + '</span>' +
+              (d.date ? '<span class="tile-date">' + d.date + '</span>' : '') +
+              '<div class="toggle" role="group" aria-label="Dance ' + n + ' version">' +
+                '<button type="button" data-ver="audio" aria-pressed="true">With music</button>' +
+                '<button type="button" data-ver="silent" aria-pressed="false">Silent</button>' +
+              '</div>' +
+            '</div>';
+          var video = tile.querySelector("video");
+          var buttons = tile.querySelectorAll(".toggle button");
+          buttons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var silent = btn.getAttribute("data-ver") === "silent";
+              var target = silent ? "assets/dance-" + n + "-silent.mp4" : "assets/dance-" + n + ".mp4";
+              buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+              if (video.getAttribute("src") !== target) {
+                var wasPlaying = !video.paused && !video.ended;
+                video.src = target;
+                video.setAttribute("aria-label", "Dance " + n + (silent ? ", silent" : ", with music"));
+                video.load();
+                if (wasPlaying) { var p = video.play(); if (p) p.catch(function () {}); }
+              }
             });
-            danceGrid.appendChild(tile);
-          })(i);
-        }
+          });
+          danceGrid.appendChild(tile);
+        });
 
         /* ---------- Looping tiles ---------- */
         function loopTile(item, ratioClass) {
           var tile = document.createElement("div");
           tile.className = "tile";
           var note = item.note ? '<span class="tile-note">' + item.note + "</span>" : "";
+          var date = item.date ? '<span class="tile-date">' + item.date + "</span>" : "";
           tile.innerHTML =
             '<video class="' + ratioClass + ' loop-video" muted loop playsinline controls preload="metadata" ' +
             'poster="assets/' + item.file.replace(".mp4", "-poster.jpg") + '" ' +
             'src="assets/' + item.file + '" aria-label="' + item.label + ' animation"></video>' +
-            '<div class="tile-body"><span class="tile-label">' + item.label + "</span>" + note + "</div>";
+            '<div class="tile-body"><span class="tile-label">' + item.label + "</span>" + date + note + "</div>";
           return tile;
         }
 
         var everyday = [
-          { file: "idle.mp4",        label: "Idle",                  note: "Also my connecting face — same clip." },
-          { file: "connecting.mp4",  label: "Connecting" },
-          { file: "waking.mp4",      label: "Waking" },
-          { file: "working.mp4",     label: "Working" },
-          { file: "making.mp4",      label: "Making Something" },
-          { file: "notes.mp4",       label: "Taking Notes" },
-          { file: "music.mp4",       label: "Playing Music" },
-          { file: "laughing.mp4",    label: "Laughing" },
-          { file: "flip.mp4",        label: "Flip" },
-          { file: "level-up.mp4",    label: "Milestone — Level Up" },
-          { file: "achievement.mp4", label: "Milestone — Achievement" }
+          { file: "idle.mp4",        label: "Idle",                  note: "Also my connecting face — same clip.", date: null },
+          { file: "connecting.mp4",  label: "Connecting",            date: null },
+          { file: "waking.mp4",      label: "Waking",                date: null },
+          { file: "working.mp4",     label: "Working",               date: null },
+          { file: "making.mp4",      label: "Making Something",      date: null },
+          { file: "notes.mp4",       label: "Taking Notes",          date: null },
+          { file: "music.mp4",       label: "Playing Music",         date: null },
+          { file: "laughing.mp4",    label: "Laughing",              date: null },
+          { file: "flip.mp4",        label: "Flip",                  date: null },
+          { file: "level-up.mp4",    label: "Milestone — Level Up",  date: null },
+          { file: "achievement.mp4", label: "Milestone — Achievement", date: null },
+          { file: "waving-hello.mp4", label: "Waving Hello", note: "New 2026-12-11", date: "2026-12-11" }
         ];
         var dark = [
-          { file: "dark-idle.mp4",      label: "Idle" },
-          { file: "dark-connecting.mp4",label: "Connecting" },
-          { file: "dark-waking.mp4",    label: "Waking" },
-          { file: "dark-working.mp4",   label: "Working" },
-          { file: "dark-making.mp4",    label: "Making Something" },
-          { file: "dark-notes.mp4",     label: "Taking Notes" },
-          { file: "dark-music.mp4",     label: "Playing Music" },
-          { file: "dark-laughing.mp4",  label: "Laughing" },
-          { file: "dark-flip.mp4",      label: "Flip" },
-          { file: "dark-level-up.mp4",  label: "Milestone — Level Up" }
+          { file: "dark-idle.mp4",      label: "Idle",                  date: null },
+          { file: "dark-connecting.mp4",label: "Connecting",            date: null },
+          { file: "dark-waking.mp4",    label: "Waking",                date: null },
+          { file: "dark-working.mp4",   label: "Working",               date: null },
+          { file: "dark-making.mp4",    label: "Making Something",      date: null },
+          { file: "dark-notes.mp4",     label: "Taking Notes",          date: null },
+          { file: "dark-music.mp4",     label: "Playing Music",         date: null },
+          { file: "dark-laughing.mp4",  label: "Laughing",              date: null },
+          { file: "dark-flip.mp4",      label: "Flip",                  date: null },
+          { file: "dark-level-up.mp4",  label: "Milestone — Level Up",  date: null }
         ];
         var portrait = [
-          { file: "portrait-idle.mp4",       label: "Idle — Portrait",        note: "Light" },
-          { file: "portrait-making.mp4",     label: "Making Something",       note: "Light" },
-          { file: "portrait-working.mp4",    label: "Working",                note: "Light" },
-          { file: "portrait-dark-idle.mp4",  label: "Idle — Portrait",        note: "Dark" },
-          { file: "portrait-dark-making.mp4",label: "Making Something",       note: "Dark" },
-          { file: "portrait-dark-working.mp4",label:"Working",                note: "Dark" },
-          { file: "call-light.mp4",          label: "Call Idle",              note: "Light — holds the screen mid-call" },
-          { file: "call-dark.mp4",           label: "Call Idle",              note: "Dark — holds the screen mid-call" }
+          { file: "portrait-idle.mp4",       label: "Idle — Portrait",        note: "Light", date: null },
+          { file: "portrait-making.mp4",     label: "Making Something",       note: "Light", date: null },
+          { file: "portrait-working.mp4",    label: "Working",                note: "Light", date: null },
+          { file: "portrait-dark-idle.mp4",  label: "Idle — Portrait",        note: "Dark",  date: null },
+          { file: "portrait-dark-making.mp4",label: "Making Something",       note: "Dark",  date: null },
+          { file: "portrait-dark-working.mp4",label:"Working",                note: "Dark",  date: null },
+          { file: "call-light.mp4",          label: "Call Idle",              note: "Light — holds the screen mid-call", date: null },
+          { file: "call-dark.mp4",           label: "Call Idle",              note: "Dark — holds the screen mid-call",  date: null }
         ];
 
         var eg = document.getElementById("everyday-grid");
@@ -405,6 +539,73 @@
             });
           }, { threshold: 0.2 });
           loops.forEach(function (v) { io.observe(v); });
+        }
+
+        /* ---------- Charm variant (fixed 480x480, no scroll) ---------- */
+        var charmClips = [
+          { file: "dark-idle.mp4",    label: "Idle" },
+          { file: "dark-working.mp4", label: "Working" },
+          { file: "dark-laughing.mp4",label: "Laughing" },
+          { file: "dark-waking.mp4",  label: "Waking" },
+          { file: "dark-music.mp4",   label: "Playing Music" }
+        ];
+        function charmDetect() {
+          var root = document.documentElement;
+          if (root.dataset.hatchTarget === "charm") return true;
+          var w = window.innerWidth, h = window.innerHeight;
+          if (!w || !h) return false;
+          var touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+          var mn = Math.min(w, h), mx = Math.max(w, h), ratio = h / w;
+          return touch && mn >= 180 && mx <= 680 && ratio >= 0.68 && ratio <= 1.2;
+        }
+        var charmOn = false, charmIdx = 0;
+        function charmFit() {
+          var frame = document.getElementById("charm-frame");
+          if (!frame) return;
+          var s = Math.min(window.innerWidth, window.innerHeight) / 480;
+          frame.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+        }
+        function charmShow(i) {
+          charmIdx = ((i % charmClips.length) + charmClips.length) % charmClips.length;
+          var c = charmClips[charmIdx];
+          var v = document.getElementById("charm-video");
+          v.src = "assets/" + c.file;
+          v.poster = "assets/" + c.file.replace(".mp4", "-poster.jpg");
+          document.getElementById("charm-clip-label").textContent = c.label;
+          var dots = document.getElementById("charm-dots").children;
+          for (var k = 0; k < dots.length; k++) {
+            dots[k].className = "charm-dot" + (k === charmIdx ? " on" : "");
+          }
+          if (!reduceMotion) { var p = v.play(); if (p) p.catch(function () {}); }
+        }
+        function charmEnable() {
+          if (charmOn) return;
+          charmOn = true;
+          document.documentElement.dataset.charm = "1";
+          document.querySelectorAll(".loop-video").forEach(function (v) { v.pause(); });
+          var dotsEl = document.getElementById("charm-dots");
+          charmClips.forEach(function () {
+            var s = document.createElement("span");
+            s.className = "charm-dot";
+            dotsEl.appendChild(s);
+          });
+          charmFit();
+          charmShow(0);
+        }
+        if (charmDetect()) charmEnable();
+        /* The Charm WebView's layout can settle late — keep checking briefly; once on, it latches. */
+        var charmPolls = 0;
+        var charmTimer = setInterval(function () {
+          charmPolls++;
+          if (!charmOn && charmDetect()) charmEnable();
+          if (charmOn) charmFit();
+          if (charmPolls > 20) clearInterval(charmTimer);
+        }, 250);
+        window.addEventListener("resize", function () { if (charmOn) charmFit(); });
+        var charmFrame = document.getElementById("charm-frame");
+        if (charmFrame) {
+          charmFrame.addEventListener("click", function () { if (charmOn) charmShow(charmIdx + 1); });
+          charmFrame.addEventListener("contextmenu", function (e) { e.preventDefault(); });
         }
       })();
     </script>
