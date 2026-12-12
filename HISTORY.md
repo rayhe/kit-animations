@@ -4,6 +4,24 @@ Dated record of additions to Kit's Animations. New animations are entered
 here, with their date, at addition time. Dates before 2026-12-10 are only
 what the original space recorded; undated clips stay undated.
 
+## 2026-12-12
+
+- Discovery sweep: no net-new Kit animation clips created or landed since
+  the last run (2026-12-11); nothing discovered was added. Swept
+  `~/workspace/avatars/`, `~/workspace/imagine_media/`,
+  `~/workspace/your_files/`, other `~/workspace/ts-spaces/`, and recently
+  modified workspace/repo directories for recent .mp4/.webm/.gif files;
+  the only new avatar files were Dec 11 stills, not animation clips.
+- Created: **Sipping Coffee** (`assets/sipping-coffee.mp4`, 720x720, 8s,
+  silent, with poster), a fresh variant generated image-to-video from
+  `assets/kit-portrait.webp` - cyborg Kit lifting a small white mug,
+  sipping with steam curling up, then lowering it with a contented smile
+  and nod. Added as a dated tile (2026-12-12) at the end of the Everyday
+  grid.
+- Space History section gained a 2026-12-12 entry; counts updated.
+  Catalog now 37 tiles / 43 MP4 clips plus 2 stills.
+- Synced the current space files into this repo.
+
 ## 2026-12-11
 
 - Discovery sweep: no net-new Kit animation clips created or landed since
