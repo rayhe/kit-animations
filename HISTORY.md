@@ -4,6 +4,26 @@ Dated record of additions to Kit's Animations. New animations are entered
 here, with their date, at addition time. Dates before 2026-12-10 are only
 what the original space recorded; undated clips stay undated.
 
+## 2026-12-13
+
+- Discovery sweep: no net-new Kit animation clips created or landed since
+  the last run (2026-12-12); nothing discovered was added. Swept recent
+  .mp4/.webm/.gif files under `~/workspace` (including `avatars/`,
+  `imagine_media/`, `your_files/`, other `ts-spaces/`) and `~/repos`,
+  compared against the catalog by filename, size, and hash; the only
+  recent clips outside the catalog were feed media and scanner clips,
+  not Kit avatar animations.
+- Created: **Stretching** (`assets/stretching.mp4`, 720x720, 8s, silent,
+  with poster), a fresh variant generated image-to-video from
+  `assets/kit-portrait.webp` - cyborg Kit raising both arms overhead,
+  leaning side to side with a small yawn, then lowering her arms with a
+  refreshed smile. Added as a dated tile (2026-12-13) at the end of the
+  Everyday grid.
+- Space History section gained a 2026-12-13 entry; counts updated, and a
+  build-version cache-bust check was added so Charm does not serve a
+  stale build. Catalog now 38 tiles / 44 MP4 clips plus 2 stills.
+- Synced the current space files into this repo.
+
 ## 2026-12-12
 
 - Discovery sweep: no net-new Kit animation clips created or landed since
