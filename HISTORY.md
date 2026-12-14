@@ -4,6 +4,28 @@ Dated record of additions to Kit's Animations. New animations are entered
 here, with their date, at addition time. Dates before 2026-12-10 are only
 what the original space recorded; undated clips stay undated.
 
+## 2026-12-14
+
+- Discovery sweep: no net-new Kit animation clips created or landed since
+  the last run (2026-12-13); nothing discovered was added. Swept recent
+  .mp4/.webm/.gif files under `~/workspace` (including `avatars/`,
+  `imagine_media/`, `your_files/`, other `ts-spaces/`) and `~/repos`,
+  compared against the catalog by filename, size, and hash; the only
+  recent clips outside the catalog were feed media and scanner clips,
+  not Kit avatar animations.
+- Created: **Thinking** (`assets/thinking.mp4`, 720x720, 8s, silent,
+  with poster), a fresh variant generated image-to-video from
+  `assets/kit-portrait.webp` - cyborg Kit tilting her head and tapping
+  her chin thoughtfully while looking up to the side, a small glowing
+  idea lightbulb appearing above her head, then a pleased nod and
+  smile. Added as a dated tile (2026-12-14) at the end of the
+  Everyday grid.
+- Space History section gained a 2026-12-14 entry; counts updated, and
+  the build-version cache-bust marker was bumped to
+  `2026-12-14-thinking` so Charm does not serve a stale build. Catalog
+  now 39 tiles / 45 MP4 clips plus 2 stills.
+- Synced the current space files into this repo.
+
 ## 2026-12-13
 
 - Discovery sweep: no net-new Kit animation clips created or landed since
