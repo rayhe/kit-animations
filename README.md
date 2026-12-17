@@ -4,17 +4,17 @@ Catalog of animation clips for Kit (kitkat), Ray He's Muse. This repo mirrors
 the Kit's Animations space (`kit-s-animations`) so additions have a real,
 dated commit history.
 
-## Catalog (as of 2026-12-16)
+## Catalog (as of 2026-12-17)
 
-41 animation tiles, 47 MP4 clips, plus 2 always-on-display stills:
+42 animation tiles, 48 MP4 clips, plus 2 always-on-display stills:
 
 - **Dances** (6 clips, each with music and silent versions, 12 MP4s) - made 2026-10-15
-- **Everyday** (17 light loops): Idle, Connecting, Waking, Working, Making
+- **Everyday** (18 light loops): Idle, Connecting, Waking, Working, Making
   Something, Taking Notes, Playing Music, Laughing, Flip, Milestone - Level
   Up, Milestone - Achievement, Waving Hello (new 2026-12-11), Sipping
   Coffee (new 2026-12-12), Stretching (new
   2026-12-13), Thinking (new 2026-12-14), Reading (new 2026-12-15),
-  Typing Fast (new 2026-12-16)
+  Typing Fast (new 2026-12-16), Shrugging (new 2026-12-17)
 - **Dark Mode** (10 loops): the original Everyday set minus Achievement
 - **Portrait / Call** (8 clips): portrait idle/making/working in light and
   dark, call idle in light and dark

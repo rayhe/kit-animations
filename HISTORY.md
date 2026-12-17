@@ -4,6 +4,27 @@ Dated record of additions to Kit's Animations. New animations are entered
 here, with their date, at addition time. Dates before 2026-12-10 are only
 what the original space recorded; undated clips stay undated.
 
+## 2026-12-17
+
+- Discovery sweep: no net-new Kit animation clips created or landed since
+  the last run (2026-12-16); nothing discovered was added. Swept recent
+  .mp4/.webm/.gif files under `~/workspace` (including `avatars/`,
+  `imagine_media/`, `your_files/`, other `ts-spaces/`) and `~/repos`,
+  compared against the catalog by filename, size, and hash; the only
+  recent clip outside the catalog besides today's created clip was a
+  security clip, not a Kit avatar animation.
+- Created: **Shrugging** (`assets/shrugging.mp4`, 720x720, 8s, silent,
+  with poster), a fresh variant generated image-to-video from
+  `assets/kit-portrait.webp` - cyborg Kit raising both shoulders and
+  hands palms-up in a playful shrug with a head tilt and wry smile,
+  then settling back to neutral. Added as a dated tile (2026-12-17) at
+  the end of the Everyday grid.
+- Space History section gained a 2026-12-17 entry; counts updated, and
+  the build-version cache-bust marker was bumped to
+  `2026-12-17-shrugging` so Charm does not serve a stale build. Catalog
+  now 42 tiles / 48 MP4 clips plus 2 stills.
+- Synced the current space files into this repo.
+
 ## 2026-12-16
 
 - Discovery sweep: no net-new Kit animation clips created or landed since
